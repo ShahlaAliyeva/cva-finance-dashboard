@@ -1,25 +1,32 @@
-import { summary, formatCurrency } from "../data/overview";
+import { formatCurrency, summary } from "../data/overview";
+import {
+  amountTextVariants,
+  labelTextVariants,
+  summaryCardVariants,
+  summaryGridVariants,
+} from "@/src/styles";
+import { cn } from "@/src/lib/cn";
 
 export function SummaryCards() {
   return (
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4 xl:gap-6">
-      <article className="rounded-lg bg-[#060607] px-5 py-6 text-white sm:col-span-1">
-        <p className="text-sm text-white/70">Current Balance</p>
-        <p className="mt-2 text-3xl font-bold tracking-tight md:text-4xl">
+    <div className={summaryGridVariants()}>
+      <article className={summaryCardVariants({ variant: "dark" })}>
+        <p className={labelTextVariants({ tone: "inverse" })}>Current Balance</p>
+        <p className={cn(amountTextVariants({ size: "display", tone: "inverse" }), "mt-2")}>
           {formatCurrency(summary.balance)}
         </p>
       </article>
 
-      <article className="rounded-lg bg-white px-5 py-6 shadow-sm">
-        <p className="text-sm text-foreground/60">Income</p>
-        <p className="mt-2 text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+      <article className={summaryCardVariants({ variant: "light" })}>
+        <p className={labelTextVariants()}>Income</p>
+        <p className={cn(amountTextVariants({ size: "display" }), "mt-2")}>
           {formatCurrency(summary.income)}
         </p>
       </article>
 
-      <article className="rounded-lg bg-white px-5 py-6 shadow-sm">
-        <p className="text-sm text-foreground/60">Expenses</p>
-        <p className="mt-2 text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+      <article className={summaryCardVariants({ variant: "light" })}>
+        <p className={labelTextVariants()}>Expenses</p>
+        <p className={cn(amountTextVariants({ size: "display" }), "mt-2")}>
           {formatCurrency(summary.expenses)}
         </p>
       </article>

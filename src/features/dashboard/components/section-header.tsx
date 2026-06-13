@@ -1,21 +1,36 @@
+import Link from "next/link";
+import {
+  linkActionVariants,
+  sectionHeaderVariants,
+  sectionTitleVariants,
+} from "@/src/styles";
 import { ChevronRightIcon } from "./icons";
 
 interface SectionHeaderProps {
   title: string;
   actionLabel?: string;
+  actionHref?: string;
 }
 
-export function SectionHeader({ title, actionLabel = "See Details" }: SectionHeaderProps) {
+export function SectionHeader({
+  title,
+  actionLabel = "See Details",
+  actionHref,
+}: SectionHeaderProps) {
   return (
-    <div className="mb-5 flex items-center justify-between gap-3">
-      <h2 className="text-xl font-bold text-foreground">{title}</h2>
-      <button
-        type="button"
-        className="inline-flex items-center gap-1 text-sm font-bold text-foreground/50 transition-colors hover:text-foreground"
-      >
-        {actionLabel}
-        <ChevronRightIcon />
-      </button>
+    <div className={sectionHeaderVariants()}>
+      <h2 className={sectionTitleVariants()}>{title}</h2>
+      {actionHref ? (
+        <Link href={actionHref} className={linkActionVariants()}>
+          {actionLabel}
+          <ChevronRightIcon />
+        </Link>
+      ) : (
+        <button type="button" className={linkActionVariants()}>
+          {actionLabel}
+          <ChevronRightIcon />
+        </button>
+      )}
     </div>
   );
 }

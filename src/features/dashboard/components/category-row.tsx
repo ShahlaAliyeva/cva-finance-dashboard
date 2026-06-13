@@ -1,4 +1,11 @@
-import { formatCurrency, themeBarClass, type ThemeColor } from "../data/overview";
+import { formatCurrency, type ThemeColor } from "../data/overview";
+import {
+  amountTextVariants,
+  categoryBarVariants,
+  categoryRowVariants,
+  labelTextVariants,
+} from "@/src/styles";
+import { cn } from "@/src/lib/cn";
 
 interface CategoryRowProps {
   label: string;
@@ -8,14 +15,14 @@ interface CategoryRowProps {
 
 export function CategoryRow({ label, amount, theme }: CategoryRowProps) {
   return (
-    <div className="flex gap-4">
+    <div className={categoryRowVariants()}>
       <span
-        className={`w-1 shrink-0 rounded-full ${themeBarClass[theme]}`}
+        className={categoryBarVariants({ theme })}
         style={{ minHeight: "2.5rem" }}
       />
       <div>
-        <p className="text-xs leading-none text-[#696868]">{label}</p>
-        <p className="mt-2 text-base font-bold leading-none text-[#201F24]">
+        <p className={labelTextVariants({ size: "xs" })}>{label}</p>
+        <p className={cn(amountTextVariants(), "mt-2 leading-none")}>
           {formatCurrency(amount)}
         </p>
       </div>

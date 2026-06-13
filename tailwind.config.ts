@@ -5,6 +5,7 @@ const config: Config = {
     "./src/app/**/*.{ts,tsx}",
     "./src/components/**/*.{ts,tsx}",
     "./src/features/**/*.{ts,tsx}",
+    "./src/styles/**/*.{ts,tsx}",
   ],
   theme: {
     extend: {
@@ -23,6 +24,7 @@ const config: Config = {
 
         border: "rgb(var(--border) / <alpha-value>)",
         muted: "rgb(var(--muted) / <alpha-value>)",
+        "muted-foreground": "rgb(var(--muted-foreground) / <alpha-value>)",
 
         sidebar: "rgb(var(--sidebar) / <alpha-value>)",
         "sidebar-foreground": "rgb(var(--sidebar-foreground) / <alpha-value>)",

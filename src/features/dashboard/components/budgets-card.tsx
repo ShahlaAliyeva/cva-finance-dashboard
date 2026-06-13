@@ -7,6 +7,14 @@ import {
   formatCurrencyCompact,
   getChartDataFromCategories,
 } from "../data/overview";
+import {
+  amountTextVariants,
+  budgetsChartVariants,
+  budgetsLayoutVariants,
+  budgetsLegendVariants,
+  labelTextVariants,
+} from "@/src/styles";
+import { cn } from "@/src/lib/cn";
 import { CategoryRow } from "./category-row";
 import { DashboardCard } from "./dashboard-card";
 import { SectionHeader } from "./section-header";
@@ -18,8 +26,8 @@ export function BudgetsCard() {
     <DashboardCard className="self-start">
       <SectionHeader title="Budgets" />
 
-      <div className="flex flex-col gap-8 md:flex-row md:items-center md:gap-10">
-        <div className="relative mx-auto h-[240px] w-[240px] shrink-0 md:mx-0">
+      <div className={budgetsLayoutVariants()}>
+        <div className={budgetsChartVariants()}>
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
               <Pie
@@ -44,16 +52,16 @@ export function BudgetsCard() {
           </ResponsiveContainer>
 
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-            <p className="text-[2rem] font-bold leading-none text-[#201F24]">
+            <p className={amountTextVariants({ size: "xl" })}>
               {formatCurrencyCompact(budgets.spent)}
             </p>
-            <p className="mt-2 text-xs text-[#696868]">
+            <p className={cn(labelTextVariants({ size: "xs" }), "mt-2")}>
               of {formatCurrency(budgets.limit)} limit
             </p>
           </div>
         </div>
 
-        <div className="flex flex-1 flex-col gap-6">
+        <div className={budgetsLegendVariants()}>
           {budgets.categories.map((category) => (
             <CategoryRow
               key={category.name}

@@ -1,24 +1,44 @@
+/**
+ * Design tokens — RGB channels for Tailwind alpha support.
+ * Hex equivalents live in colors.ts and must stay in sync.
+ */
 :root {
+  /* background #F8F4F0 */
   --background: 248 244 240;
+  /* foreground #201F24 */
   --foreground: 32 31 36;
 
+  /* card #FFFFFF */
   --card: 255 255 255;
   --card-foreground: 32 31 36;
 
+  /* primary #277C78 */
   --primary: 39 124 120;
   --primary-foreground: 255 255 255;
 
+  /* border #DFE0E6 */
   --border: 223 224 230;
+  /* muted #F2EEEA */
   --muted: 242 238 234;
 
+  /* sidebar #060607 */
   --sidebar: 6 6 7;
-  --sidebar-foreground: 183 186 194;
+  /* sidebarForeground #B3B3B3 */
+  --sidebar-foreground: 179 179 179;
 
+  /* mutedForeground #696868 */
+  --muted-foreground: 105 104 104;
+
+  /* accent.teal #277C78 */
   --accent-teal: 39 124 120;
+  /* accent.cyan #82C9D7 */
   --accent-cyan: 130 201 215;
+  /* accent.peach #F2CDAC */
   --accent-peach: 242 205 172;
+  /* accent.purple #626070 */
   --accent-purple: 98 96 112;
 
+  /* positive #277C78 */
   --positive: 39 124 120;
 
   --radius-sm: 8px;

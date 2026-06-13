@@ -45,6 +45,25 @@ export function BillIcon({ className }: { className?: string }) {
   );
 }
 
+export function SearchIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      className={cn("h-4 w-4", className)}
+      viewBox="0 0 20 20"
+      fill="none"
+      aria-hidden
+    >
+      <circle cx="9" cy="9" r="5.5" stroke="currentColor" strokeWidth="1.5" />
+      <path
+        d="m13.5 13.5 3 3"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
 export function ChevronRightIcon({ className }: { className?: string }) {
   return (
     <svg className={cn("h-3 w-3", className)} viewBox="0 0 12 12" fill="none" aria-hidden>
