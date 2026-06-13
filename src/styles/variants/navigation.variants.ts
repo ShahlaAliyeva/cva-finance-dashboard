@@ -1,7 +1,11 @@
 import { cva } from "class-variance-authority";
 
+/**
+ * Navigation styles use explicit palette values from colors.ts
+ * so menu colors render reliably in Tailwind v4.
+ */
 export const sidebarVariants = cva(
-  "hidden h-dvh shrink-0 flex-col bg-sidebar transition-all duration-300 lg:sticky lg:top-0 lg:flex",
+  "hidden h-dvh shrink-0 flex-col bg-[#060607] transition-all duration-300 lg:sticky lg:top-0 lg:flex",
   {
     variants: {
       collapsed: {
@@ -48,8 +52,8 @@ export const sidebarNavLinkVariants = cva(
         false: "gap-4 py-4 pr-4",
       },
       active: {
-        true: "rounded-r-xl bg-background pl-6 text-foreground",
-        false: "pl-8 text-sidebar-foreground hover:text-white",
+        true: "rounded-r-xl bg-[#F8F4F0] pl-6 text-[#201F24]",
+        false: "pl-8 text-[#B3B3B3] hover:text-white",
       },
     },
     defaultVariants: {
@@ -60,11 +64,11 @@ export const sidebarNavLinkVariants = cva(
 );
 
 export const sidebarActiveIndicatorVariants = cva(
-  "absolute left-0 top-0 h-full w-1 bg-primary"
+  "absolute left-0 top-0 h-full w-1 bg-[#277C78]"
 );
 
 export const sidebarFooterButtonVariants = cva(
-  "mb-10 flex items-center py-3 text-sm font-bold text-sidebar-foreground transition-colors hover:text-white",
+  "mb-10 flex items-center py-3 text-sm font-bold text-[#B3B3B3] transition-colors hover:text-white",
   {
     variants: {
       collapsed: {
@@ -79,7 +83,7 @@ export const sidebarFooterButtonVariants = cva(
 );
 
 export const bottomNavVariants = cva(
-  "fixed inset-x-0 bottom-0 z-40 shrink-0 bg-sidebar px-3 py-3 lg:hidden"
+  "fixed inset-x-0 bottom-0 z-40 shrink-0 bg-[#060607] px-3 py-3 lg:hidden"
 );
 
 export const bottomNavLinkVariants = cva(
@@ -87,8 +91,8 @@ export const bottomNavLinkVariants = cva(
   {
     variants: {
       active: {
-        true: "bg-background text-primary",
-        false: "text-sidebar-foreground",
+        true: "bg-[#F8F4F0] text-[#277C78]",
+        false: "text-[#B3B3B3]",
       },
     },
     defaultVariants: {
@@ -104,8 +108,8 @@ export const navIconVariants = cva("shrink-0", {
       sm: "h-4 w-4 sm:h-5 sm:w-5",
     },
     active: {
-      true: "text-primary",
-      false: "text-sidebar-foreground group-hover:text-white",
+      true: "text-[#277C78]",
+      false: "text-[#B3B3B3] group-hover:text-white",
     },
   },
   defaultVariants: {
