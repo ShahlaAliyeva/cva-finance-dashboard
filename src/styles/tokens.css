@@ -1,38 +1,30 @@
 :root {
-  /* COLORS — LIGHT */
-  --background: 255 255 255;
-  --foreground: 15 23 42;
+  --background: 248 244 240;
+  --foreground: 32 31 36;
 
   --card: 255 255 255;
-  --card-foreground: 15 23 42;
+  --card-foreground: 32 31 36;
 
-  --primary: 37 99 235;
+  --primary: 39 124 120;
   --primary-foreground: 255 255 255;
 
-  --border: 226 232 240;
-  --muted: 241 245 249;
+  --border: 223 224 230;
+  --muted: 242 238 234;
 
-  /* RADIUS */
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  --sidebar: 6 6 7;
+  --sidebar-foreground: 183 186 194;
 
-  /* SHADOW */
+  --accent-teal: 39 124 120;
+  --accent-cyan: 130 201 215;
+  --accent-peach: 242 205 172;
+  --accent-purple: 98 96 112;
+
+  --positive: 39 124 120;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
   --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
-}
-
-.dark {
-  /* COLORS — DARK */
-  --background: 2 6 23;
-  --foreground: 226 232 240;
-
-  --card: 15 23 42;
-  --card-foreground: 226 232 240;
-
-  --primary: 59 130 246;
-  --primary-foreground: 255 255 255;
-
-  --border: 30 41 59;
-  --muted: 15 23 42;
 }
