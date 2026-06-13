@@ -25,12 +25,7 @@ export function SectionHeader({
           {actionLabel}
           <ChevronRightIcon />
         </Link>
-      ) : (
-        <button type="button" className={linkActionVariants()}>
-          {actionLabel}
-          <ChevronRightIcon />
-        </button>
-      )}
+      ) : null}
     </div>
   );
 }

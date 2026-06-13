@@ -20,16 +20,7 @@ export const pots = {
   ],
 };
 
-export const budgets = {
-  spent: 338,
-  limit: 975,
-  categories: [
-    { name: "Entertainment", amount: 50, theme: "teal" as const },
-    { name: "Bills", amount: 750, theme: "cyan" as const },
-    { name: "Dining Out", amount: 75, theme: "peach" as const },
-    { name: "Personal Care", amount: 100, theme: "purple" as const },
-  ],
-};
+export { overviewBudgets as budgets } from "./budgets";
 
 export const recurringBills = [
   { name: "Paid Bills", amount: 190.0, theme: "teal" as const },
