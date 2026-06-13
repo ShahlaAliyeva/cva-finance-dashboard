@@ -10,15 +10,7 @@ export const summary = {
 
 export { overviewTransactions as transactions } from "./transactions";
 
-export const pots = {
-  totalSaved: 850,
-  items: [
-    { name: "Savings", amount: 159, theme: "teal" as const },
-    { name: "Concert Ticket", amount: 110, theme: "purple" as const },
-    { name: "Gift", amount: 40, theme: "cyan" as const },
-    { name: "New Laptop", amount: 10, theme: "peach" as const },
-  ],
-};
+export { overviewPots as pots } from "./pots";
 
 export { overviewBudgets as budgets } from "./budgets";
 

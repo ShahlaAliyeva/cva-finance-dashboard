@@ -1,41 +1,20 @@
 import {
-  formatCurrencyCompact,
-  pots,
-} from "../data/overview";
-import {
-  amountTextVariants,
-  iconAccentVariants,
-  labelTextVariants,
-  mutedPanelVariants,
   potsGridVariants,
   potsLayoutVariants,
 } from "@/src/styles";
-import { cn } from "@/src/lib/cn";
+import { pots } from "../data/overview";
 import { CategoryRow } from "./category-row";
 import { DashboardCard } from "./dashboard-card";
-import { PotJarIcon } from "./icons";
+import { PotTotalSavedPanel } from "./pot-total-saved-panel";
 import { SectionHeader } from "./section-header";
 
 export function PotsCard() {
   return (
     <DashboardCard>
-      <SectionHeader title="Pots" />
+      <SectionHeader title="Pots" actionHref="/dashboard/pots" />
 
       <div className={potsLayoutVariants()}>
-        <div
-          className={mutedPanelVariants({
-            layout: "row",
-            width: "auto",
-          })}
-        >
-          <PotJarIcon className={iconAccentVariants({ size: "md" })} />
-          <div className="min-w-0 flex-1">
-            <p className={labelTextVariants({ size: "xs" })}>Total Saved</p>
-            <p className={cn(amountTextVariants({ size: "lg" }), "mt-2")}>
-              {formatCurrencyCompact(pots.totalSaved)}
-            </p>
-          </div>
-        </div>
+        <PotTotalSavedPanel />
 
         <div className={potsGridVariants()}>
           {pots.items.map((pot) => (
