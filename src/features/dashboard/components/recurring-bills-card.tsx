@@ -1,36 +1,17 @@
-import {
-  formatCurrency,
-  recurringBills,
-} from "../data/overview";
-import {
-  billListVariants,
-  billRowVariants,
-  recurringBillAmountVariants,
-  recurringBillLabelVariants,
-  themeBorderVariants,
-} from "@/src/styles";
-import { cn } from "@/src/lib/cn";
+import { recurringBills } from "../data/overview";
 import { DashboardCard } from "./dashboard-card";
+import { RecurringBillSummaryRows } from "./recurring-bill-summary-rows";
 import { SectionHeader } from "./section-header";
 
 export function RecurringBillsCard() {
   return (
     <DashboardCard>
-      <SectionHeader title="Recurring Bills" />
+      <SectionHeader
+        title="Recurring Bills"
+        actionHref="/dashboard/recurring-bills"
+      />
 
-      <ul className={billListVariants()}>
-        {recurringBills.map((bill) => (
-          <li
-            key={bill.name}
-            className={cn(billRowVariants(), themeBorderVariants({ theme: bill.theme }))}
-          >
-            <span className={recurringBillLabelVariants()}>{bill.name}</span>
-            <span className={recurringBillAmountVariants()}>
-              {formatCurrency(bill.amount)}
-            </span>
-          </li>
-        ))}
-      </ul>
+      <RecurringBillSummaryRows items={recurringBills} />
     </DashboardCard>
   );
 }

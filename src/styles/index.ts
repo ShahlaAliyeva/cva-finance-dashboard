@@ -1,6 +1,7 @@
 export * from "./colors";
 export * from "./variants/budgets-page.variants";
 export * from "./variants/pots-page.variants";
+export * from "./variants/recurring-bills-page.variants";
 export * from "./variants/typography.variants";
 export * from "./variants/surface.variants";
 export * from "./variants/navigation.variants";

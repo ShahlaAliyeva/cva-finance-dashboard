@@ -14,11 +14,7 @@ export { overviewPots as pots } from "./pots";
 
 export { overviewBudgets as budgets } from "./budgets";
 
-export const recurringBills = [
-  { name: "Paid Bills", amount: 190.0, theme: "teal" as const },
-  { name: "Total Upcoming", amount: 194.98, theme: "peach" as const },
-  { name: "Due Soon", amount: 59.98, theme: "cyan" as const },
-];
+export { overviewRecurringBills as recurringBills } from "./recurring-bills";
 
 export function formatCurrency(value: number) {
   return new Intl.NumberFormat("en-US", {
